@@ -1,5 +1,7 @@
 # M3: Momentous Montreal Meet-up 2027
 
+**Website: https://mcgillmrl.github.io/montreal-robotics-2027/** (working draft)
+
 Event website. Static, built with [Astro](https://astro.build). Needs Node 22.23.4 or newer.
 
 ```sh
@@ -65,7 +67,10 @@ Longer texts (About, Take part) are in the matching file in `src/components/`.
 - Only list people, companies and logos that have agreed to appear.
 - Set `"tentative": false` in `program.json` once the program is final.
 - Set `"draft": false` in `event.json`. This removes the draft banner and lets search engines index the site.
-- If the site lives in a subfolder: `SITE_URL=https://example.org BASE_PATH=/folder npm run build`.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests are built but not published. To move the site elsewhere, change `SITE_URL` and `BASE_PATH` in that file.
 
 ## The relief
 
