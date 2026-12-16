@@ -1,0 +1,26 @@
+{
+  "draft": true,
+  "shortName": "M3",
+  "name": "Momentous Montreal Meet-up",
+  "description": "Robotics research in Montreal, across labs, companies and generations.",
+  "date": "2027, date to be announced",
+  "city": "Montreal, Quebec",
+  "venue": null,
+  "venueMapUrl": null,
+  "contactEmail": "lorem.ipsum@example.com",
+  "registrationUrl": null,
+  "registrationDeadline": null,
+  "organizer": {
+    "name": "Mobile Robotics Lab, McGill University",
+    "url": "https://www.cim.mcgill.ca/~mrl/",
+    "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+  },
+  "sections": {
+    "about": true,
+    "program": true,
+    "speakers": true,
+    "participate": true,
+    "venue": true,
+    "sponsors": true
+  }
+}

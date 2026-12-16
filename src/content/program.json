@@ -1,0 +1,24 @@
+{
+  "tentative": true,
+  "days": [
+    {
+      "label": "Day 1",
+      "sessions": [
+        { "start": "09:00", "end": "09:30", "title": "Arrival and coffee", "type": "break" },
+        { "start": "09:30", "end": "09:45", "title": "Welcome", "type": "session" },
+        { "start": "09:45", "end": "10:30", "title": "Keynote", "speaker": "Lorem Ipsum (Universitas Consectetur)", "talk": "Sed do eiusmod tempor incididunt ut labore", "type": "session" },
+        { "start": "10:30", "end": "11:00", "title": "Break", "type": "break" },
+        { "start": "11:00", "end": "11:20", "title": "Research talk", "speaker": "Ut Enim (Universitas Minim)", "talk": "Quis nostrud", "type": "session" },
+        { "start": "11:20", "end": "11:40", "title": "Research talk", "speaker": "Ullamco Laboris-Nisi (Universitas Aliquip)", "talk": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum", "note": "cum Duis Aute et Veniam Quis Nostrud", "type": "session" },
+        { "start": "11:40", "end": "12:00", "title": "Research talk", "speaker": "Fugiat Nulla (Collegium Pariatur)", "talk": "Velit esse cillum dolore", "type": "session" },
+        { "start": "12:00", "end": "13:30", "title": "Lunch and posters", "detail": "Posters stay up for the rest of the day", "type": "session" },
+        { "start": "13:30", "end": "14:15", "title": "Panel", "detail": "Lorem ipsum dolor sit amet: Cupidatat Non, Sunt Culpa, Duis Aute", "type": "session" },
+        { "start": "14:15", "end": "15:30", "title": "Robot demos", "detail": "Hardware on the floor, with the people who built it", "type": "session" },
+        { "start": "15:30", "end": "16:00", "title": "Break", "type": "break" },
+        { "start": "16:00", "end": "16:45", "title": "Keynote", "speaker": "Adipiscing Elit-Tempor (Universitas Magna Aliqua)", "talk": "Ut enim ad minim veniam", "type": "session" },
+        { "start": "16:45", "end": "17:30", "title": "Small-group discussions", "detail": "Pick a topic, or bring one", "type": "session" },
+        { "start": "17:30", "end": "19:00", "title": "Reception", "type": "session" }
+      ]
+    }
+  ]
+}

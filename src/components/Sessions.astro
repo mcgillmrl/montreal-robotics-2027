@@ -1,0 +1,61 @@
+---
+import "@fontsource-variable/archivo/wght-italic.css"; // talk titles
+import type { program } from "../lib/content";
+
+interface Props {
+  sessions: (typeof program)["days"][number]["sessions"];
+}
+---
+
+<ol>
+  {Astro.props.sessions.map((s) => (
+    <li class={s.type}>
+      <p class="time">
+        <time datetime={s.start}>{s.start}</time> – <time datetime={s.end}>{s.end}</time>
+      </p>
+      <p>
+        {s.talk ? (
+          <>{s.speaker && `${s.speaker}, `}<em>{s.talk}</em></>
+        ) : (
+          [s.title, s.speaker].filter(Boolean).join(", ")
+        )}{s.note && ` (${s.note})`}
+      </p>
+      {s.detail && <p class="muted">{s.detail}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  /* Square bullet, centred on the first line */
+  li::before {
+    content: "";
+    position: absolute;
+    top: calc(0.775em - 0.1875rem);
+    left: 0.25rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: currentColor;
+  }
+
+  .time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .break,
+  .break .time {
+    color: var(--muted);
+    font-weight: 400;
+  }
+</style>

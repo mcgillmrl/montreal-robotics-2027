@@ -1,0 +1,26 @@
+---
+import "@fontsource-variable/archivo/wght.css";
+import "../styles/global.css";
+import { asset, event } from "../lib/content";
+
+const title = `${event.shortName}: ${event.name} 2027`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={event.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={event.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    {event.draft && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

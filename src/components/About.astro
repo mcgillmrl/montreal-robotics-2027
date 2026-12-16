@@ -1,0 +1,87 @@
+---
+const audience = [
+  ["Students and postdocs", "Present current work and meet future advisors, collaborators and employers."],
+  ["Faculty", "See what neighboring labs are working on and find common ground."],
+  ["Industry", "Show your robots, share open problems and meet the people working on them."],
+  ["Alumni", "Reconnect with the community and share what came next."],
+];
+---
+
+<section id="about" class="section">
+  <div class="intro">
+    <h2>Where Montreal robotics meets.</h2>
+    <p>
+      M3 brings together research labs, companies and alumni to present current work, see robots
+      running and start new collaborations.
+    </p>
+  </div>
+  <dl>
+    {audience.map(([who, why]) => (
+      <div>
+        <dt>{who}</dt>
+        <dd>{why}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 2rem 4rem;
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  h2 {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .intro p {
+    max-width: 32ch;
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  dl {
+    display: grid;
+    gap: 2rem clamp(1.5rem, 3vw, 3rem);
+  }
+
+  dl div {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  dt {
+    font-size: var(--text-lg);
+    font-weight: 560;
+    letter-spacing: -0.01em;
+  }
+
+  dd {
+    max-width: 38ch;
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 40rem) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: 3fr 2fr;
+      align-items: end;
+    }
+
+    dl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

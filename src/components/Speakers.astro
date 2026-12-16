@@ -1,0 +1,13 @@
+---
+import Keynotes from "./Keynotes.astro";
+import Presenters from "./Presenters.astro";
+import { speakers } from "../lib/content";
+
+const keynotes = speakers.filter((s) => s.keynote);
+const presenters = speakers.filter((s) => !s.keynote);
+---
+
+<section id="speakers">
+  {keynotes.length > 0 && <Keynotes speakers={keynotes} />}
+  {presenters.length > 0 && <Presenters speakers={presenters} />}
+</section>

@@ -1,0 +1,142 @@
+---
+import { asset, sponsors } from "../lib/content";
+
+// Until there are sponsors, each slot shows a small piece of Mount Royal.
+const crops = ["640 220", "400 200", "420 520", "640 480", "500 330", "350 300", "560 130", "760 300"];
+const items = sponsors.length > 0 ? sponsors : crops;
+
+// The row is two identical halves that slide by one half, so the loop has no
+// visible seam. Each half repeats the list until it outgrows any screen.
+const half = Array.from({ length: Math.ceil(16 / items.length) }, () => items).flat();
+const row = [...half, ...half];
+---
+
+<div class="carousel">
+  <ul style={`--seconds: ${half.length * 5}s`}>
+    {row.map((item, i) => {
+      const copy = i >= items.length;
+      return (
+        <li class:list={{ copy }} aria-hidden={copy || typeof item === "string" ? "true" : undefined}>
+          {typeof item === "string" ? (
+            <svg viewBox={`${item} 240 120`}><use href="#terrain" /></svg>
+          ) : (
+            <a href={item.url} tabindex={copy ? -1 : undefined}>
+              <img src={asset(`sponsors/${item.logo}`)} alt={item.name} />
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+  <button type="button" hidden>Pause</button>
+</div>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>(".carousel")!;
+  const button = carousel.querySelector("button")!;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.textContent = carousel.classList.toggle("paused") ? "Play" : "Pause";
+  });
+</script>
+
+<style>
+  .carousel {
+    padding: clamp(2.5rem, 5vw, 4rem) 0 1rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  ul {
+    display: flex;
+    width: max-content;
+    animation: slide var(--seconds) linear infinite;
+  }
+
+  ul:hover,
+  ul:focus-within,
+  .paused ul {
+    animation-play-state: paused;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Spacing is a margin, not a gap, so both halves are exactly equal */
+  li {
+    flex: none;
+    width: 12rem;
+    height: 6rem;
+    margin-right: 2rem;
+  }
+
+  svg,
+  a,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  svg {
+    border: 1px solid var(--line);
+  }
+
+  img {
+    object-fit: contain;
+  }
+
+  button {
+    display: block;
+    min-height: 2.75rem;
+    margin: 1rem var(--gutter) 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    color: var(--red-dark);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      width: 9rem;
+      height: 4.5rem;
+      margin-right: 1.25rem;
+    }
+  }
+
+  /* No motion: each sponsor once, in a still, centred grid */
+  @media (prefers-reduced-motion: reduce) {
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      width: auto;
+      padding: 0 var(--gutter) 1.5rem;
+      animation: none;
+    }
+
+    li {
+      margin: 0;
+    }
+
+    .copy,
+    button {
+      display: none;
+    }
+  }
+</style>

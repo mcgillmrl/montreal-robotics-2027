@@ -1,0 +1,130 @@
+---
+import { asset, type speakers } from "../lib/content";
+
+interface Props {
+  speakers: typeof speakers;
+}
+
+const { speakers: people } = Astro.props;
+
+// Until there is a photo, each slot shows a different piece of Mount Royal.
+const crops = ["640 200 280 350", "400 150 280 350", "400 520 280 350", "600 420 280 350"];
+---
+
+<div class="keynotes">
+  <h2>{people.length > 1 ? "Keynote speakers" : "Keynote speaker"}</h2>
+  <ul>
+    {people.map(({ name, position, affiliations, url, photo }, i) => (
+      <li>
+        {photo ? (
+          <img src={asset(`speakers/${photo}`)} alt="" width="560" height="700" loading="lazy" />
+        ) : (
+          <svg viewBox={crops[i % crops.length]} aria-hidden="true"><use href="#terrain" /></svg>
+        )}
+        <div>
+          <h3>{name ?? "To be announced"}</h3>
+          {name && position && <p>{position}</p>}
+          {name && affiliations.map((a) => (
+            <p>{a.url ? <a href={a.url}>{a.name}</a> : <strong>{a.name}</strong>}</p>
+          ))}
+          {name && url && <a class="button" href={url}>Visit {name.split(" ")[0]}’s website</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .keynotes {
+    padding: clamp(4rem, 7vw, 6.5rem) var(--gutter);
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  h2 {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    color: var(--red);
+    text-align: center;
+  }
+
+  /* One keynote sits in the centre, two share a row, more wrap */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem clamp(2rem, 4vw, 4rem);
+  }
+
+  li {
+    display: grid;
+    gap: 1.5rem;
+    flex: 0 1 36rem;
+    min-width: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--white);
+  }
+
+  h3 {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  p + p {
+    margin-top: 0.25rem;
+  }
+
+  p a,
+  strong {
+    font-weight: 700;
+  }
+
+  a:hover {
+    color: var(--white);
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible {
+    outline-color: var(--white);
+  }
+
+  /* 19px bold: white on McGill red only passes contrast at large sizes */
+  .button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--red);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--red-dark);
+  }
+
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 2rem;
+      align-items: center;
+    }
+  }
+
+  /* Two per row, sharing the width evenly */
+  @media (min-width: 60rem) {
+    li {
+      flex-basis: calc(50% - 2rem);
+      max-width: 44rem;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+const ways = [
+  ["Give a talk", "Short research talks, from first results to finished papers."],
+  ["Bring a poster", "Work in progress is welcome, with time set aside to discuss it."],
+  ["Run a demo", "Bring your robot, or a video if it cannot travel."],
+  ["Start a discussion", "Suggest a topic for a panel, a debate or a small group."],
+];
+---
+
+<section id="participate" class="section split">
+  <header>
+    <h2>Take part</h2>
+    <p>The call for contributions is not open yet.</p>
+  </header>
+  <ul>
+    {ways.map(([what, how]) => (
+      <li>
+        <h3>{what}</h3>
+        <p>{how}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  li {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  li p {
+    max-width: 42ch;
+    color: var(--muted);
+  }
+
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 1fr 1fr;
+      align-items: baseline;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import large from "../assets/venue-large.webp";
+import small1 from "../assets/venue-small-1.webp";
+import small2 from "../assets/venue-small-2.webp";
+import { event } from "../lib/content";
+---
+
+<section id="venue" class="section">
+  <div class="split">
+    <header><h2>Venue</h2></header>
+    <div>
+      <p class="place">{event.venue ?? event.city}</p>
+      <p class="muted">
+        {event.venue
+          ? event.city
+          : "The room will be announced here, with directions, transit and accessibility information."}
+      </p>
+      {event.venueMapUrl && <p><a href={event.venueMapUrl}>Open in Google Maps</a></p>}
+    </div>
+  </div>
+  <figure>
+    <div class="photos">
+      <Image src={large} alt="Downtown Montreal behind Old Montreal at sunset" widths={[700, 1100, 1600, large.width]} sizes="(min-width: 40rem) 66vw, 100vw" />
+      <Image src={small1} alt="Montreal’s Olympic Stadium and its leaning tower" widths={[400, 800, small1.width]} sizes="(min-width: 40rem) 33vw, 50vw" />
+      <Image src={small2} alt="Tiled platform of a Montreal metro station" widths={[400, 800, small2.width]} sizes="(min-width: 40rem) 33vw, 50vw" />
+    </div>
+    <figcaption>
+      Photos: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Montreal_skyline_over_Old_Montreal_at_sunset_01.jpg">Old Montreal at sunset</a>{" "}
+      and <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Olympic_Stadium_of_Montreal.jpg">Olympic Stadium</a> by Wilfredo Rodríguez,{" "}
+      <a href="https://commons.wikimedia.org/wiki/File:Platform_of_Beaudry_station,_Montreal,_Sep_02_2022.jpg">Beaudry station</a> by D. Benjamin Miller.
+      Wikimedia Commons, CC0.
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .place {
+    margin-bottom: 1rem;
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .muted {
+    max-width: 46ch;
+  }
+
+  figure {
+    margin-top: 3rem;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 1vw, 1rem);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  img:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Two small photos stacked on the left, the large one on the right */
+  @media (min-width: 40rem) {
+    .photos {
+      grid-template: repeat(2, minmax(0, 1fr)) / 1fr 2fr;
+      height: clamp(18rem, 34vw, 32rem);
+    }
+
+    img {
+      aspect-ratio: auto;
+    }
+
+    img:first-child {
+      grid-area: 1 / 2 / 3;
+    }
+  }
+</style>

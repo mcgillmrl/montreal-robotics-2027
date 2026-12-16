@@ -1,0 +1,96 @@
+---
+import Sessions from "./Sessions.astro";
+import { program } from "../lib/content";
+
+const { days, tentative } = program;
+---
+
+<section id="program" class="section">
+  <h2>Program</h2>
+  <div class="days">
+    {tentative && <p class="muted">A sample schedule. Sessions and times will change.</p>}
+    {days.map((day, i) => (
+      <details open={i === 0}>
+        <summary>
+          <h3>{day.date ? `${day.label} – ${day.date}` : day.label}</h3>
+        </summary>
+        <Sessions sessions={day.sessions} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Keeps the global .section class so the next section drops its top padding */
+  section {
+    margin-top: var(--section);
+    padding: 0;
+  }
+
+  /* After a .section, that section's bottom padding already makes the gap */
+  :global(.section) + section {
+    margin-top: 0;
+  }
+
+  h2 {
+    padding: var(--band) var(--gutter);
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .days {
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) var(--section);
+  }
+
+  .days > p {
+    margin-bottom: 1.5rem;
+  }
+
+  details + details {
+    margin-top: 2rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--muted);
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Never below 24px: red on white only passes contrast at large sizes */
+  h3 {
+    color: var(--red);
+    font-size: var(--text-xl);
+    letter-spacing: -0.02em;
+  }
+
+  /* Chevron: down when closed, up when open */
+  summary::after {
+    content: "";
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.5rem;
+    border: solid var(--ink);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  [open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after {
+      transition: transform 0.2s;
+    }
+  }
+</style>

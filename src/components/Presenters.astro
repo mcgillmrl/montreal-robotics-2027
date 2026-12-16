@@ -1,0 +1,98 @@
+---
+import { asset, type speakers } from "../lib/content";
+
+interface Props {
+  speakers: typeof speakers;
+}
+
+const { speakers: people } = Astro.props;
+
+// Until there is a photo, each circle shows a different piece of Mount Royal.
+const crops = [
+  "640 220 260 260",
+  "400 160 260 260",
+  "380 440 260 260",
+  "600 430 260 260",
+  "500 290 260 260",
+  "350 300 260 260",
+  "520 130 260 260",
+  "490 450 260 260",
+];
+---
+
+<div class="presenters">
+  <header>
+    <h2>Presenters</h2>
+    {people.some((p) => !p.name) && <p class="muted">Names will appear here as they are confirmed.</p>}
+  </header>
+  <ul>
+    {people.map(({ name, url, photo, affiliations }, i) => (
+      <li>
+        {photo ? (
+          <img src={asset(`speakers/${photo}`)} alt="" width="320" height="320" loading="lazy" />
+        ) : (
+          <svg viewBox={crops[i % crops.length]} aria-hidden="true"><use href="#terrain" /></svg>
+        )}
+        {name ? <h3>{url ? <a href={url}>{name}</a> : name}</h3> : <p class="muted">To be announced</p>}
+        {affiliations.map((a) => <p class="affiliation">{a.url ? <a href={a.url}>{a.name}</a> : a.name}</p>)}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .presenters {
+    padding: var(--section) var(--gutter) 0;
+    text-align: center;
+  }
+
+  header {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.25rem;
+  }
+
+  li {
+    overflow-wrap: break-word;
+  }
+
+  img,
+  svg {
+    display: block;
+    width: min(100%, 10rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  h3 a {
+    color: var(--red-dark);
+  }
+
+  h3 a:hover {
+    color: var(--ink);
+  }
+
+  .affiliation {
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4rem 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// The 3 is the same M, turned a quarter to the right.
+const m = "M0 0H25.7L50 27.4 74.3 0H100V100H78V29L50 60.6 22 29V100H0Z";
+---
+
+<svg viewBox="0 0 216 100" aria-hidden="true">
+  <path class="m" d={m} />
+  <path d={m} transform="translate(116 0) rotate(90 50 50)" />
+</svg>
+
+<style>
+  svg {
+    display: block;
+    height: 1.625rem;
+    fill: currentColor;
+  }
+
+  .m {
+    fill: var(--red);
+  }
+</style>

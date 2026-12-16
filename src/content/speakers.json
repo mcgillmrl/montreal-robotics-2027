@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Lorem Ipsum",
+    "keynote": true,
+    "position": "Professor Artis Machinalis",
+    "affiliations": [
+      { "name": "Laboratorium Dolor Sit Amet (LDSA)", "url": "https://example.com" },
+      { "name": "Universitas Consectetur", "url": "https://example.com" }
+    ],
+    "url": "https://example.com"
+  },
+  {
+    "name": "Adipiscing Elit-Tempor",
+    "keynote": true,
+    "position": "Professor Emeritus Scientiae Naturalis, Director Instituti Incididunt",
+    "affiliations": [
+      { "name": "Departmentum Labore et Dolore, Universitas Magna Aliqua", "url": "https://example.com" }
+    ],
+    "url": "https://example.com"
+  },
+  { "name": "Ut Enim", "affiliations": [{ "name": "Universitas Minim" }], "url": "https://example.com" },
+  { "name": "Veniam Quis Nostrud", "affiliations": [{ "name": "Institutum Exercitationis" }], "url": "https://example.com" },
+  { "name": "Ullamco Laboris-Nisi", "affiliations": [{ "name": "Universitas Aliquip et Commodo Consequat" }], "url": "https://example.com" },
+  { "name": "Duis Aute", "affiliations": [{ "name": "Officina Irure" }], "url": "https://example.com" },
+  { "name": "Reprehenderit Voluptate Velit", "affiliations": [{ "name": "Universitas Cillum" }], "url": "https://example.com" },
+  { "name": "Fugiat Nulla", "affiliations": [{ "name": "Collegium Pariatur Excepteur Sint" }], "url": "https://example.com" },
+  { "name": "Cupidatat Non", "affiliations": [{ "name": "Universitas Proident" }], "url": "https://example.com" },
+  { "name": "Sunt Culpa", "affiliations": [{ "name": "Officina Deserunt" }], "url": "https://example.com" }
+]

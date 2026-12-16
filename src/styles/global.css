@@ -1,0 +1,166 @@
+:root {
+  --ink: #0b0f14;
+  --muted: #59616c;
+  --line: #dde1e6;
+  --white: #fff;
+  --red: #ed1b2f; /* McGill red: graphics and large text only */
+  --red-dark: #9e0918; /* small red text and hover */
+
+  --font: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: clamp(1.5rem, 1.1rem + 1.5vw, 2.125rem);
+  --text-2xl: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --text-hero: min(15.5vw, 8.25rem);
+
+  /* Side margin. Past 100rem it grows, so the content stops getting wider. */
+  --gutter: max(clamp(1.25rem, 4.5vw, 4.5rem), (100vw - 100rem) / 2);
+  /* Margin for what runs edge to edge: the header and the draft notice */
+  --edge: clamp(1.25rem, 2vw, 2.5rem);
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --band: clamp(2.25rem, 4vw, 3.5rem); /* space above and below text in the red bands */
+  --header: 4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: calc(var(--header) + 2rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 var(--text-md) / 1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--red-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Section: heading on the left, content on the right */
+.section {
+  padding: var(--section) var(--gutter);
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.split {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.split > header {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.split > header p {
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+/* Same condition as the text-over-photo hero in Hero.astro */
+@media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
+  :root {
+    --text-hero: min(8.6vw, 8.25rem);
+  }
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 4rem;
+  }
+
+  .split > header {
+    position: sticky;
+    top: calc(var(--header) + 2rem);
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

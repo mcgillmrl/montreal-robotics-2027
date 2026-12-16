@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/montreal-skyline.webp";
+import { event } from "../lib/content";
+
+const words = event.name.split(" ");
+---
+
+<section class="hero">
+  <Image
+    class="photo"
+    src={photo}
+    alt="Downtown Montreal under a blue sky, seen from Mount Royal, with the St. Lawrence River behind the towers"
+    widths={[750, 1200, 1800, photo.width]}
+    sizes="100vw"
+    quality={75}
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="copy">
+    <h1 aria-label={event.name}>
+      {words.map((word) => (
+        <span class="line" aria-hidden="true"><span class="initial">{word[0]}</span>{word.slice(1)}</span>
+      ))}
+    </h1>
+    <p class="lead">{event.description}</p>
+    <div class="actions">
+      {event.registrationUrl ? (
+        <a class="action" href={event.registrationUrl}>Register</a>
+      ) : event.sections.program && (
+        <a class="action" href="#program">See the program</a>
+      )}
+      <p>
+        {event.registrationUrl
+          ? event.registrationDeadline && `Register by ${event.registrationDeadline}`
+          : "Registration is not open yet"}
+      </p>
+    </div>
+  </div>
+  <dl>
+    <div>
+      <dt>When</dt>
+      <dd>{event.date}</dd>
+    </div>
+    <div>
+      <dt>Where</dt>
+      <dd>{event.city}{event.venue ? `, ${event.venue}` : ", venue to be confirmed"}</dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+  }
+
+  .copy {
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 2.5rem;
+  }
+
+  .photo {
+    display: block;
+    order: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+  }
+
+  h1 {
+    margin-left: -0.05em;
+    font-size: var(--text-hero);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .initial {
+    color: var(--red);
+  }
+
+  .lead {
+    max-width: 28ch;
+    margin-top: 2rem;
+    font-size: var(--text-lg);
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .actions p {
+    font-size: var(--text-sm);
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 560;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .action:hover {
+    background: var(--red-dark);
+    color: var(--white);
+  }
+
+  dl {
+    display: grid;
+    order: 2;
+    gap: 1rem 4rem;
+    padding: 1.5rem var(--gutter);
+    border-block: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    font-weight: 560;
+  }
+
+  @media (min-width: 40rem) {
+    .photo {
+      aspect-ratio: 16 / 9;
+    }
+
+    dl {
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+
+  /* Text over the photo: wide screens, and phones held sideways */
+  @media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
+    .hero {
+      grid-template-rows: 1fr auto;
+      min-height: min(calc(100svh - var(--header) - 2.5rem), 62rem);
+    }
+
+    .copy {
+      position: relative;
+      grid-area: 1 / 1;
+      align-self: center;
+      padding-block: clamp(1.5rem, 6svh, 3rem);
+    }
+
+    .photo {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: 50% 45%;
+      /* Washed out behind the title, full strength from the middle on */
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.16) 30%, #000 62%);
+    }
+
+    dl {
+      position: relative;
+      grid-row: 2;
+      background: var(--white);
+    }
+  }
+</style>
